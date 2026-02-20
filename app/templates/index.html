@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Convertidor de divisas con tasas en tiempo real. Convierte entre más de 14 monedas: COP, USD, EUR, GBP, BRL y más.">
+    <title>CONVERTIDOR DE DIVISAS | Tasas en tiempo real</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="page-wrapper">
+
+        <!-- Top bar -->
+        <div class="top-bar">
+            <div class="brand-badge">
+                <div class="dot"></div>
+                <span>Tasas en vivo</span>
+            </div>
+            <button class="theme-toggle" id="toggle-dark" title="Cambiar tema"
+                aria-label="Cambiar entre modo oscuro y claro">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+        </div>
+
+        <!-- Main card -->
+        <main class="hero-card" role="main">
+
+            <!-- Header -->
+            <div class="card-header">
+                <div class="card-icon" aria-hidden="true">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                </div>
+                <div class="card-titles">
+                    <h1 class="card-title">CONVERTIDOR DE <span class="hl">DIVISAS</span></h1>
+                    <p class="card-subtitle">Más de 14 monedas · Tasas actualizadas</p>
+                </div>
+            </div>
+
+            <!-- FROM panel -->
+            <div class="panel" id="panel-from">
+                <div class="panel-label">De</div>
+                <div class="panel-row">
+                    <div class="select-wrapper">
+                        <select class="currency-select" id="from-currency" aria-label="Moneda de origen">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <input type="text" id="amount" class="amount-input" placeholder="100.000" inputmode="decimal"
+                        autocomplete="off" aria-label="Cantidad a convertir">
+                </div>
+            </div>
+
+            <!-- Swap -->
+            <div class="swap-wrap">
+                <button class="swap-btn" id="btn-swap" title="Intercambiar monedas"
+                    aria-label="Intercambiar moneda de origen y destino">
+                    <i class="fa-solid fa-arrow-up-arrow-down"></i>
+                </button>
+            </div>
+
+            <!-- TO panel -->
+            <div class="panel" id="panel-to">
+                <div class="panel-label">A</div>
+                <div class="panel-row">
+                    <div class="select-wrapper">
+                        <select class="currency-select" id="to-currency" aria-label="Moneda de destino">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div class="result-display placeholder" id="result-display" aria-live="polite"
+                        aria-label="Resultado de la conversión">
+                        —
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasa de cambio info -->
+            <div class="rate-bar hidden" id="rate-bar">
+                <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                <span class="rate-text" id="rate-text">—</span>
+            </div>
+
+            <!-- Convert button -->
+            <button type="button" class="btn-convert" id="btn-convertir">
+                <i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i>
+                Convertir
+            </button>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer-bar">
+            <span>© 2026 Convertidor divisas</span>
+        </footer>
+
+    </div>
+
+    <script src="/static/app.js"></script>
+    <script>
+        // ── Theme toggle ─────────────────────────────────────────────────────
+        const html = document.documentElement;
+        const themeIcon = document.getElementById('theme-icon');
+        const toggleBtn = document.getElementById('toggle-dark');
+
+        function applyTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            themeIcon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            localStorage.setItem('theme', theme);
+        }
+
+        const saved = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+        toggleBtn.addEventListener('click', () => {
+            applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+    </script>
+</body>
+
+</html>
