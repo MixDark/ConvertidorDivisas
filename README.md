@@ -38,6 +38,14 @@ Aplicación web para convertir entre más de 14 monedas internacionales con tasa
 
 ---
 
+## Capturas de pantalla
+
+<img width="669" height="739" alt="image" src="https://github.com/user-attachments/assets/b3aff11d-3b30-42f2-a050-ef957fcda477" />  
+
+<img width="662" height="800" alt="image" src="https://github.com/user-attachments/assets/b253ce65-ce67-446c-82c4-41166fd85641" />
+
+---
+
 ## Tecnologías
 
 | Capa | Tecnología |
